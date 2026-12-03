@@ -242,12 +242,13 @@ resource "aws_security_group" "vm" {
     cidr_blocks = [local.allowed_cidr]
   }
 
+  # The range sign-in page protects the services, and cloud workloads in the labs call them.
   ingress {
-    description = "HTTPS from admin ip"
+    description = "HTTPS from anywhere"
     from_port   = 443
     to_port     = 443
     protocol    = "tcp"
-    cidr_blocks = [local.allowed_cidr]
+    cidr_blocks = ["0.0.0.0/0"]
   }
 
   egress {
@@ -352,8 +353,9 @@ resource "aws_key_pair" "generated_key" {
 }
 
 resource "local_sensitive_file" "private_key" {
-  content  = tls_private_key.ssh.private_key_pem
-  filename = "${random_pet.ssh_key_name.id}.pem"
+  content         = tls_private_key.ssh.private_key_pem
+  filename        = "aws-breakglass-ssh-key.pem"
+  file_permission = "0600"
 }
 
 output "environment_summary" {
@@ -375,12 +377,12 @@ output "environment_summary" {
     Moonlight:         https://moonlight-${local.sslip_io_domain}
     Defect Dojo:       https://dojo-${local.sslip_io_domain}
 
-  Local IP:    ${data.publicip_address.default.ip}
-  Allow CIDR:  ${local.allowed_cidr}
+  Local IP:        ${data.publicip_address.default.ip}
+  SSH Allow CIDR:  ${local.allowed_cidr}
 
   SSH Connect Command
 
-    ssh -i ${random_pet.ssh_key_name.id}.pem student@${aws_eip.vm.public_ip}
+    ssh -i aws-breakglass-ssh-key.pem student@${aws_eip.vm.public_ip}
 
   END_SUMMARY
 }
