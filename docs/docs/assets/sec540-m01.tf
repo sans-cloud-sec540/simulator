@@ -128,10 +128,10 @@ locals {
 rm -f /home/student/.ssh/known_hosts || true
 EOF
 
-  # The DevOps server reads this file on boot to set the range sign-in password.
+  # The DevOps server reads this file on boot for its range domain and sign-in password.
   range_config = jsonencode({
     sans_range_id                    = random_string.range_id.result,
-    sans_range_domain_name           = "null",
+    sans_range_domain_name           = local.sslip_io_domain,
     sans_range_smart_proxy_password  = random_pet.proxy_pass.id,
     sans_range_traefik_auth_password = base64encode("${local.range_user}:${htpasswd_password.range.bcrypt}"),
   })
@@ -234,15 +234,15 @@ resource "aws_security_group" "vm" {
     cidr_blocks = [local.allowed_cidr]
   }
 
+  # The range sign-in page protects the services, and cloud workloads in the labs call them.
   ingress {
-    description = "HTTP from admin ip - redirects to HTTPS"
+    description = "HTTP from anywhere - redirects to HTTPS"
     from_port   = 80
     to_port     = 80
     protocol    = "tcp"
-    cidr_blocks = [local.allowed_cidr]
+    cidr_blocks = ["0.0.0.0/0"]
   }
 
-  # The range sign-in page protects the services, and cloud workloads in the labs call them.
   ingress {
     description = "HTTPS from anywhere"
     from_port   = 443
@@ -333,13 +333,18 @@ EOF
 }
 
 # A fixed public IP keeps the sslip.io URLs the same after the server is stopped and started.
+# It is allocated before the instance so the domain can be written into range-config.json.
 resource "aws_eip" "vm" {
-  domain   = "vpc"
-  instance = aws_instance.vm.id
+  domain = "vpc"
 
   tags = {
     Name = "${upper(var.course_number)}-Simulator-${random_pet.ssh_key_name.id}"
   }
+}
+
+resource "aws_eip_association" "vm" {
+  instance_id   = aws_instance.vm.id
+  allocation_id = aws_eip.vm.id
 }
 
 resource "tls_private_key" "ssh" {
