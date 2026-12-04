@@ -255,13 +255,19 @@ resource "random_string" "range_id" {
   special = false
 }
 
-resource "random_pet" "range_pass" {
-  length    = 4
-  separator = "_"
+# The range sign-in page is open to the internet on port 443. Students paste this password into
+# the sign-in form, so the special characters avoid quotes, backslashes, and spaces.
+resource "random_password" "range_pass" {
+  length           = 24
+  min_lower        = 2
+  min_upper        = 2
+  min_numeric      = 2
+  min_special      = 2
+  override_special = "!#%*+-=?@_"
 }
 
 resource "htpasswd_password" "range" {
-  password = random_pet.range_pass.id
+  password = random_password.range_pass.result
   salt     = random_string.range_id.result
 }
 
@@ -459,7 +465,7 @@ output "environment_summary" {
 
   Range URL:       https://workbook.${local.sslip_io_domain}
   Range Username:  ${local.range_user}
-  Range Password:  ${random_pet.range_pass.id}
+  Range Password:  ${nonsensitive(random_password.range_pass.result)}
 
   Range Services
     Lab Instructions:  https://workbook.${local.sslip_io_domain}
