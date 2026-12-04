@@ -256,14 +256,14 @@ resource "random_string" "range_id" {
 }
 
 # The range sign-in page is open to the internet on port 443. Students paste this password into
-# the sign-in form, so the special characters avoid quotes, backslashes, and spaces.
+# forms and terminals, so the special characters have no meaning in bash and cannot start an option.
 resource "random_password" "range_pass" {
   length           = 24
   min_lower        = 2
   min_upper        = 2
   min_numeric      = 2
   min_special      = 2
-  override_special = "!#%*+-=?@_"
+  override_special = "%+.@_"
 }
 
 resource "htpasswd_password" "range" {
