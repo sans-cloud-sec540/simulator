@@ -361,6 +361,7 @@ output "environment_summary" {
   Running AMI: ${aws_instance.vm.ami}
   Public IP:   ${aws_eip.vm.public_ip}
 
+  Range URL:       https://workbook-${local.sslip_io_domain}
   Range Username:  ${local.range_user}
   Range Password:  ${random_pet.range_pass.id}
 
