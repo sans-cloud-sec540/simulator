@@ -194,13 +194,17 @@ for f in "$DYNAMIC_DIR"/*.yaml; do
 done
 
 # AMIs after 27.1.0 have dotted sslip.io routers. Older AMIs only route dashed sslip.io hosts,
-# so copy each ALB router (*.sec540.cloud / *.sec540.net) to an sslip.io router. The ALB
+# so copy each ALB router (*.sec540.cloud / *.sec540.net) to a router for the
+# <service>.<a-b-c-d>.sslip.io names the workbook nginx rewrites links to. The ALB
 # routers allow only private source IPs, because the ALB forwards from them; browsers reach
 # this range from public IPs, so the copies drop shared-allow-ips. The header-gated bypass
 # routers are copied too: lab tools such as schemathesis send the header to skip range auth.
-if grep -qF '^login\\.(.+)\\.sslip.io$' "$${INPUTS[@]}"; then
+if grep -qF '^login\\.[0-9]+-[0-9]+-[0-9]+-[0-9]+\\.sslip\\.io$' "$${INPUTS[@]}"; then
   echo "The AMI routes dotted sslip.io hosts: adding the certificate only"
 else
+  # The ALB rules end in \.(.+)\.(sec540.net|sec540.cloud)$; the copies match a-b-c-d.sslip.io.
+  export ALB_DOMAIN_RE='\(\.\+\)\\\.\(sec540\.net\|sec540\.cloud\)'
+  export SSLIP_DOMAIN='[0-9]+-[0-9]+-[0-9]+-[0-9]+\.sslip\.io'
   # shellcheck disable=SC2016 # $f is a yq variable, not a shell one
   yq eval-all '
     . as $f ireduce ({}; . * $f)
@@ -208,7 +212,7 @@ else
     | with_entries(
         select(.value.rule | test("sec540\\.cloud\\)"))
         | .key = .key + "-sslip-dotted"
-        | .value.rule |= sub("\\(sec540\\.net\\|sec540\\.cloud\\)"; "sslip.io")
+        | .value.rule |= sub(strenv(ALB_DOMAIN_RE); strenv(SSLIP_DOMAIN))
         | .value.middlewares = ((.value.middlewares // []) - ["shared-allow-ips"])
         | .value.tls = {})
     | {"http": {"routers": .}}
