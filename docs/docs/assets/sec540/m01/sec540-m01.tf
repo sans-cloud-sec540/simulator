@@ -236,14 +236,6 @@ resource "aws_security_group" "vm" {
 
   # The range sign-in page protects the services, and cloud workloads in the labs call them.
   ingress {
-    description = "HTTP from anywhere - redirects to HTTPS"
-    from_port   = 80
-    to_port     = 80
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  ingress {
     description = "HTTPS from anywhere"
     from_port   = 443
     to_port     = 443
@@ -369,7 +361,6 @@ output "environment_summary" {
   Running AMI: ${aws_instance.vm.ami}
   Public IP:   ${aws_eip.vm.public_ip}
 
-  Range URL:       https://range-${local.sslip_io_domain}
   Range Username:  ${local.range_user}
   Range Password:  ${random_pet.range_pass.id}
 
