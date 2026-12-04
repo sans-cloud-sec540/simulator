@@ -196,8 +196,8 @@ done
 # AMIs after 27.1.0 have dotted sslip.io routers. Older AMIs only route dashed sslip.io hosts,
 # so copy each ALB router (*.sec540.cloud / *.sec540.net) to an sslip.io router. The ALB
 # routers allow only private source IPs, because the ALB forwards from them; browsers reach
-# this range from public IPs, so the copies drop shared-allow-ips. Header-gated test bypass
-# routers are skipped.
+# this range from public IPs, so the copies drop shared-allow-ips. The header-gated bypass
+# routers are copied too: lab tools such as schemathesis send the header to skip range auth.
 if grep -qF '^login\\.(.+)\\.sslip.io$' "$${INPUTS[@]}"; then
   echo "The AMI routes dotted sslip.io hosts: adding the certificate only"
 else
@@ -206,7 +206,7 @@ else
     . as $f ireduce ({}; . * $f)
     | .http.routers // {}
     | with_entries(
-        select((.value.rule | test("sec540\\.cloud\\)")) and (.value.rule | test("Header\\(") | not))
+        select(.value.rule | test("sec540\\.cloud\\)"))
         | .key = .key + "-sslip-dotted"
         | .value.rule |= sub("\\(sec540\\.net\\|sec540\\.cloud\\)"; "sslip.io")
         | .value.middlewares = ((.value.middlewares // []) - ["shared-allow-ips"])
