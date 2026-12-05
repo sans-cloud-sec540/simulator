@@ -27,7 +27,7 @@ theme:
 nav:
   - Home: "index.md"
   # - Versions:
-  - SEC540-M01: "m01.md"
+  - SEC540-M01: "sec540-m01.md"
   - SEC545-K02: "sec545-k02.md"
   - SEC545-L01: "sec545-l01.md"
   - SEC545-L02: "sec545-l02.md"
@@ -47,8 +47,8 @@ markdown_extensions:
   - pymdownx.critic
   - pymdownx.details
   - pymdownx.emoji:
-      emoji_index: !!python/name:materialx.emoji.twemoji
-      emoji_generator: !!python/name:materialx.emoji.to_svg
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - pymdownx.highlight:
       anchor_linenums: true
       line_spans: __span
