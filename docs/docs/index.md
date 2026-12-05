@@ -10,7 +10,7 @@ These setup instructions contain everything you'll need to deploy the SANS Cloud
 
 ## SEC540
 
-- [SEC540 M01](./m01.md) - December 2026 - TBD
+- [SEC540 M01](./sec540-m01.md) - December 2026 - TBD
 
 ??? info "Prior Versions"
 
