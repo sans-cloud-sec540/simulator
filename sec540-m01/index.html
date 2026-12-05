@@ -1,0 +1,1298 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="SANS Cloud Security Flight Simulator setup instructions and bootstrap template.">
+      
+      
+        <meta name="author" content="Eric Johnson, Ben Allen, and Frank Kim">
+      
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../sec545-k02/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../img/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>SEC540-M01 - SANS Cloud Security Flight Simulator Instructions</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../css/custom.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="orange" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sans-sec540-cloud-security-flight-simulator-setup-guide-m01" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="SANS Cloud Security Flight Simulator Instructions" class="md-header__button md-logo" aria-label="SANS Cloud Security Flight Simulator Instructions" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.5 18H13v2H6.5c-1.5 0-2.81-.5-3.89-1.57C1.54 17.38 1 16.09 1 14.58q0-1.95 1.17-3.48C3.34 9.57 4 9.43 5.25 9.15c.42-1.53 1.25-2.77 2.5-3.72S10.42 4 12 4c1.95 0 3.6.68 4.96 2.04 1.12 1.12 1.77 2.46 1.97 3.96-.7 0-1.37.19-1.98.46a4.8 4.8 0 0 0-1.41-3C14.56 6.5 13.38 6 12 6s-2.56.5-3.54 1.46C7.5 8.44 7 9.62 7 11h-.5c-.97 0-1.79.34-2.47 1.03-.69.68-1.03 1.5-1.03 2.47s.34 1.79 1.03 2.5c.68.66 1.5 1 2.47 1m16.5-.7v3.5c0 .6-.6 1.2-1.3 1.2h-5.5c-.6 0-1.2-.6-1.2-1.3v-3.5c0-.6.6-1.2 1.2-1.2v-1.5c0-1.4 1.4-2.5 2.8-2.5s2.8 1.1 2.8 2.5V16c.6 0 1.2.6 1.2 1.3m-2.5-2.8c0-.8-.7-1.3-1.5-1.3s-1.5.5-1.5 1.3V16h3z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SANS Cloud Security Flight Simulator Instructions
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              SEC540-M01
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  SEC540-M01
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../sec545-k02/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  SEC545-K02
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../sec545-l01/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  SEC545-L01
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../sec545-l02/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  SEC545-L02
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="SANS Cloud Security Flight Simulator Instructions" class="md-nav__button md-logo" aria-label="SANS Cloud Security Flight Simulator Instructions" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.5 18H13v2H6.5c-1.5 0-2.81-.5-3.89-1.57C1.54 17.38 1 16.09 1 14.58q0-1.95 1.17-3.48C3.34 9.57 4 9.43 5.25 9.15c.42-1.53 1.25-2.77 2.5-3.72S10.42 4 12 4c1.95 0 3.6.68 4.96 2.04 1.12 1.12 1.77 2.46 1.97 3.96-.7 0-1.37.19-1.98.46a4.8 4.8 0 0 0-1.41-3C14.56 6.5 13.38 6 12 6s-2.56.5-3.54 1.46C7.5 8.44 7 9.62 7 11h-.5c-.97 0-1.79.34-2.47 1.03-.69.68-1.03 1.5-1.03 2.47s.34 1.79 1.03 2.5c.68.66 1.5 1 2.47 1m16.5-.7v3.5c0 .6-.6 1.2-1.3 1.2h-5.5c-.6 0-1.2-.6-1.2-1.3v-3.5c0-.6.6-1.2 1.2-1.2v-1.5c0-1.4 1.4-2.5 2.8-2.5s2.8 1.1 2.8 2.5V16c.6 0 1.2.6 1.2 1.3m-2.5-2.8c0-.8-.7-1.3-1.5-1.3s-1.5.5-1.5 1.3V16h3z"/></svg>
+
+    </a>
+    SANS Cloud Security Flight Simulator Instructions
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SEC540-M01
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SEC540-M01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#devops-server-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps Server Deployment
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DevOps Server Deployment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step-instructions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-Step Instructions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#range-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Range Access
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Range Access">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#install-the-sans-cloud-security-ca-certificate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install the SANS Cloud Security CA Certificate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sign-in-to-the-range" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sign In to the Range
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aws-devsecops-iam-user" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AWS DevSecOps IAM User
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="AWS DevSecOps IAM User">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#requirements_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step-instructions_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-Step Instructions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#azure-service-principal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Azure Service Principal
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Azure Service Principal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#requirements_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step-instructions_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-Step Instructions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bring-your-own-model-provider" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bring Your Own Model Provider
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bring Your Own Model Provider">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step-instructions_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-Step Instructions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lab-service-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab Service Access
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#clean-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clean Up
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec545-k02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SEC545-K02
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec545-l01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SEC545-L01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sec545-l02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SEC545-L02
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#devops-server-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps Server Deployment
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DevOps Server Deployment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step-instructions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-Step Instructions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#range-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Range Access
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Range Access">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#install-the-sans-cloud-security-ca-certificate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install the SANS Cloud Security CA Certificate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sign-in-to-the-range" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sign In to the Range
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aws-devsecops-iam-user" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AWS DevSecOps IAM User
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="AWS DevSecOps IAM User">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#requirements_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step-instructions_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-Step Instructions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#azure-service-principal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Azure Service Principal
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Azure Service Principal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#requirements_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step-instructions_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-Step Instructions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bring-your-own-model-provider" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bring Your Own Model Provider
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bring Your Own Model Provider">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step-instructions_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-Step Instructions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lab-service-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab Service Access
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#clean-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clean Up
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+
+
+
+
+<h1 id="sans-sec540-cloud-security-flight-simulator-setup-guide-m01">SANS SEC540 Cloud Security Flight Simulator Setup Guide (M01)</h1>
+<p>These instructions deploy the SEC540 labs to your personal AWS and Azure accounts, so you can keep working on the labs after your access to the SANS-provisioned accounts expires. The estimates below use on-demand prices in US East (Ohio) for AWS and East US for Azure. Other region pricing may vary slightly.</p>
+<ul>
+<li>
+<p><strong>DevOps server (AWS):</strong> roughly 5.25 USD per day while running. Every student pays for the DevOps server, including students who only complete the Azure labs. While stopped, the 200 GB volume and Elastic IP address still cost about 0.65 USD per day.</p>
+</li>
+<li>
+<p><strong>AWS lab environment:</strong> roughly 10.50 USD per day for the EKS cluster, NAT gateway, load balancers, and bastion host that the AWS labs deploy.</p>
+</li>
+<li>
+<p><strong>Azure lab environment:</strong> roughly 19 USD per day for the AKS cluster, bastion host, and load balancers that the Azure labs deploy. If the AKS cluster scales to its three-node maximum, the cost rises to about 36 USD per day.</p>
+</li>
+</ul>
+<p>To limit costs, stop the DevOps server when you are not using the DevOps server, and run the <strong>Lab 5.4: Tear Down</strong> script in the electronic workbook when you are not using the lab environment.</p>
+<div class="admonition warning">
+<p class="admonition-title">Your Financial Responsibility</p>
+<p>When running the Cloud Security Flight Simulator and performing the corresponding labs in your personal AWS / Azure environments, you are responsible for all costs.</p>
+</div>
+<h2 id="devops-server-deployment">DevOps Server Deployment</h2>
+<h3 id="requirements">Requirements</h3>
+<ul>
+<li>Provided by you:<ul>
+<li>AWS personal account with administrator credentials</li>
+<li><a href="https://www.terraform.io/" target="_blank">Terraform 1.9</a> or later</li>
+<li><a href="https://aws.amazon.com/cli/" target="_blank">AWS CLI</a></li>
+<li>Chrome or Firefox web browser</li>
+<li>OpenAI-compatible API key (if needed)</li>
+</ul>
+</li>
+<li>Provided by SANS:<ul>
+<li>SANS Cloud Security <a href="https://sec540.com/ca" target="_blank">CA Certificate</a></li>
+</ul>
+</li>
+<li>Provided by the SEC540 instructor or OnDemand SME:<ul>
+<li>DevOps server AMI shared to your personal AWS account</li>
+<li>Commands to set the Terraform variables and apply the template</li>
+</ul>
+</li>
+</ul>
+<h3 id="step-by-step-instructions">Step-by-Step Instructions</h3>
+<ol>
+<li>
+<p>Configure your AWS CLI with administrator credentials for your AWS account.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>aws<span class="w"> </span>configure
+</span></code></pre></div>
+</li>
+<li>
+<p>Create a new working directory for running the Terraform deployment.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>mkdir<span class="w"> </span>~/sec540
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">cd</span><span class="w"> </span>~/sec540
+</span></code></pre></div>
+</li>
+<li>
+<p>Download the <a href="../assets/sec540/m01/sec540-m01.tf?v=9079eea34c49">sec540-m01.tf</a> launch template into the <code>~/sec540</code> directory.</p>
+</li>
+<li>
+<p>After sharing the AMI with your personal AWS account, the instructor or OnDemand SME gives you the commands to set the required Terraform variables and apply the template. Run the instructor's commands in the <code>~/sec540</code> directory.</p>
+</li>
+<li>
+<p>The <code>terraform apply</code> command takes a few minutes. When <code>terraform apply</code> finishes, the <code>environment_summary</code> output contains the information you need to connect to the DevOps server:</p>
+<ul>
+<li>
+<p><em>Range URL</em>, <em>Range Username</em>, and <em>Range Password</em> - The URL to sign in to the SANS Cloud Security Flight Simulator and the credentials to use.</p>
+</li>
+<li>
+<p><em>Range Services</em> - The URLs for the services running on the DevOps server. Each URL uses an <a href="https://sslip.io" target="_blank">sslip.io</a> host name that resolves to the DevOps server's public IP address. See <a href="#lab-service-access">Lab Service Access</a> for how these names map to the names in the lab instructions.</p>
+</li>
+<li>
+<p><em>SSH Allow CIDR</em> - The only address allowed to connect to the DevOps server with SSH. Terraform sets the <em>SSH Allow CIDR</em> to your public IP address when you run <code>terraform apply</code>. The range services accept HTTPS connections from any address, and the range sign-in page protects the range services.</p>
+</li>
+<li>
+<p><em>SSH Connect Command</em> - The command to connect to the DevOps server using SSH with the <code>aws-breakglass-ssh-key.pem</code> private key that Terraform creates in the <code>~/sec540</code> directory. Terraform sets the file permissions to <code>0600</code>, which SSH requires.</p>
+</li>
+</ul>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Apply complete! Resources: 17 added, 0 changed, 0 destroyed.
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>Outputs:
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>environment_summary = &lt;&lt;EOT
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>  Latest AMI:  ami-04049d54120c497e5 - author-sec540-m01-01-flight-simulator-20261112040912
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>  Running AMI: ami-04049d54120c497e5
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>  Public IP:   3.15.0.118
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>  Range URL:       https://range.3-15-0-118.sslip.io
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>  Range Username:  range-k3v9x2qa
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>  Range Password:  Kq7%mV2+kP9.rT4@zW8_hN3e
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>  Range Services
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    Lab Instructions:  https://workbook.3-15-0-118.sslip.io
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>    OpenVSCode Server: https://code.3-15-0-118.sslip.io/?workspace=/home/student/sec540.code-workspace
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    GitLab:            https://gitlab.3-15-0-118.sslip.io
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>    Vault:             https://vault.3-15-0-118.sslip.io
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    Keycloak:          https://login.3-15-0-118.sslip.io/admin/dm/console
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>    Moonlight:         https://moonlight.3-15-0-118.sslip.io
+</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>    Defect Dojo:       https://dojo.3-15-0-118.sslip.io
+</span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>
+</span><span id="__span-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>  Local IP:        71.34.29.101
+</span><span id="__span-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>  SSH Allow CIDR:  71.34.29.101/32
+</span><span id="__span-2-25"><a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>
+</span><span id="__span-2-26"><a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>  SSH Connect Command
+</span><span id="__span-2-27"><a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>
+</span><span id="__span-2-28"><a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>    ssh -i aws-breakglass-ssh-key.pem student@3.15.0.118
+</span><span id="__span-2-29"><a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>
+</span><span id="__span-2-30"><a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>EOT
+</span></code></pre></div>
+<p>Run <code>terraform output -raw environment_summary</code> in the <code>~/sec540</code> directory to print the summary again at any time.</p>
+</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Your IP Address Changed?</p>
+<p>The DevOps server only accepts SSH connections from the <em>SSH Allow CIDR</em> address. If your public IP address changes (for example, on a different network), the SSH command times out. Run <code>terraform apply</code> again in the <code>~/sec540</code> directory to update the allowed address.</p>
+</div>
+<h2 id="range-access">Range Access</h2>
+<h3 id="install-the-sans-cloud-security-ca-certificate">Install the SANS Cloud Security CA Certificate</h3>
+<p>The SANS Cloud Security certificate authority (CA) issues the DevOps server's TLS certificate. Add the CA certificate to your browser's trusted certificate authorities to avoid certificate warnings.</p>
+<ol>
+<li>
+<p>Download the DER encoded CA certificate and note the download location: <a download="sec540-ca.der" href="https://sec540.com/ca">https://sec540.com/ca</a></p>
+</li>
+<li>
+<p>Import the <code>sec540-ca.der</code> file into your browser as a trusted certificate authority:</p>
+<ul>
+<li>
+<p><strong>Chrome</strong>: Browse to <code>chrome://certificate-manager</code>, select <strong>Local certificates</strong> &gt; <strong>Installed by you</strong>, and import the file under <strong>Trusted Certificates</strong>. See the <a href="https://chromium.googlesource.com/chromium/src/+/main/net/data/ssl/chrome_root_store/faq.md" target="_blank">Chrome Root Store FAQ</a> for more about the Chrome Certificate Manager.</p>
+</li>
+<li>
+<p><strong>Firefox</strong>: Browse to <code>about:preferences#privacy</code>, press <strong>View Certificates</strong>, and import the file on the <strong>Authorities</strong> tab. Select the <em>Trust this CA to identify websites</em> option. See <a href="https://support.mozilla.org/en-US/kb/setting-certificate-authorities-firefox" target="_blank">Setting up Certificate Authorities (CAs) in Firefox</a> for more details.</p>
+</li>
+</ul>
+</li>
+</ol>
+<h3 id="sign-in-to-the-range">Sign In to the Range</h3>
+<ol>
+<li>
+<p>Open the <em>Range URL</em> from the <code>environment_summary</code> output in your browser to reach the range sign-in page.</p>
+</li>
+<li>
+<p>Sign in with the <em>Range Username</em> and <em>Range Password</em> from the <code>environment_summary</code> output. After you sign in, the range opens the lab instructions.</p>
+</li>
+<li>
+<p>Open the <em>OpenVSCode Server</em> URL from the <code>environment_summary</code> output and start a new Terminal. Run the following commands to update the lab instructions and apply the available updates to the DevOps server.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>workbook-update
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>virtual-machine-update
+</span></code></pre></div>
+<div class="admonition danger">
+<p class="admonition-title">Apply Every Virtual Machine Update</p>
+<p>You must apply <em>all</em> virtual machine updates for the labs to work properly.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Use the Range Services URLs Until the Updates Are Applied</p>
+<p>Until you apply the virtual machine updates, the service links in the lab instructions, including the top navigation bar, point to <code>*.sans.labs</code> names that your browser cannot reach. Use the <em>Range Services</em> URLs from the <code>environment_summary</code> output instead. After the updates, the links open the services on your DevOps server.</p>
+</div>
+</li>
+<li>
+<p>Pasting commands into the OpenVSCode terminal requires browser permission to read the host machine's clipboard.</p>
+<ul>
+<li>
+<p>In <strong>Chrome</strong>, press the <strong>Allow</strong> button when prompted with a popup at the top of the browser window.</p>
+</li>
+<li>
+<p>In <strong>Firefox</strong>, browse to the <code>about:config</code> URL, search for <code>dom.events.testing.asyncClipboard</code>, and set <code>dom.events.testing.asyncClipboard</code> to <code>true</code>.</p>
+</li>
+</ul>
+</li>
+</ol>
+<h2 id="aws-devsecops-iam-user">AWS DevSecOps IAM User</h2>
+<p>To deploy the lab infrastructure to AWS, create a new <code>devsecops</code> IAM user. Attach <code>AdministratorAccess</code> to <code>devsecops</code> and add a permissions boundary that blocks the services the AWS labs do not use. Then, create a new pair of access keys for authenticating the DevOps server to your account.</p>
+<h3 id="requirements_1">Requirements</h3>
+<ul>
+<li>Provided by you:<ul>
+<li>AWS personal account with administrator credentials</li>
+</ul>
+</li>
+</ul>
+<h3 id="step-by-step-instructions_1">Step-by-Step Instructions</h3>
+<ol>
+<li>
+<p>Sign in to the AWS Management Console using your personal administrator account.</p>
+</li>
+<li>
+<p>See the <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_create.html" target="_blank">Creating an IAM user in your AWS account</a> documentation to create a new <code>devsecops</code> user.</p>
+</li>
+<li>
+<p>See the <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_change-permissions.html#users_change_permissions-add-console" target="_blank">Adding permissions to a user (console)</a> documentation to attach <code>AdministratorAccess</code>.</p>
+</li>
+<li>
+<p>See the <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html" target="_blank">Managing access keys for IAM users</a> documentation to create a new pair of access keys for <code>devsecops</code>.</p>
+</li>
+<li>
+<p>Use the <code>labs-start-section-1-aws</code> command found in the <strong>Lab 1.0 - AWS Cloud Account Setup</strong> instructions to populate the <code>~/config/aws-config.json</code> file with the <code>devsecops</code> access key ID, secret access key, and region. Then, complete the remaining setup steps.</p>
+</li>
+</ol>
+<h2 id="azure-service-principal">Azure Service Principal</h2>
+<p>To deploy the lab infrastructure to Azure, create a new Azure service principal for authenticating the DevOps server to your Azure subscription.</p>
+<h3 id="requirements_2">Requirements</h3>
+<ul>
+<li>Provided by you:<ul>
+<li>Azure pay-as-you-go subscription with owner permissions</li>
+</ul>
+</li>
+</ul>
+<h3 id="step-by-step-instructions_2">Step-by-Step Instructions</h3>
+<ol>
+<li>
+<p>Sign in to the Azure portal using your personal administrator account.</p>
+</li>
+<li>
+<p>Follow the <a href="https://learn.microsoft.com/en-us/entra/identity-platform/howto-create-service-principal-portal" target="_blank">Create a Microsoft Entra application and service principal that can access resources</a> documentation to create a new <code>devsecops</code> Azure service principal. The service principal needs the following <strong>API permissions</strong>:</p>
+<ul>
+<li>
+<p>Use the <strong>Microsoft Graph</strong> option to add the <code>Application.ReadWrite.All</code> application permission set.</p>
+</li>
+<li>
+<p>On the Configured permissions screen, press <strong>Grant admin consent for Default Directory</strong>.</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Follow the <a href="https://learn.microsoft.com/en-us/entra/identity-platform/howto-create-service-principal-portal#option-3-create-a-new-client-secret" target="_blank">Option 3: Create a new client secret</a> documentation to create a new client secret for <code>devsecops</code>.</p>
+</li>
+<li>
+<p>Follow the <a href="https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal-subscription-admin" target="_blank">Assign a user as an administrator of an Azure subscription</a> documentation to assign <code>devsecops</code> as an <strong>Owner</strong> of your Azure subscription.</p>
+</li>
+<li>
+<p>Use the <code>labs-start-section-1-az</code> command found in the <strong>Lab 1.0 - Azure Cloud Account Setup</strong> instructions to populate the <code>~/config/azure-config.json</code> file with the <code>devsecops</code> client ID, client secret, tenant ID, and subscription ID. Then, complete the remaining setup steps.</p>
+</li>
+</ol>
+<h2 id="bring-your-own-model-provider">Bring Your Own Model Provider</h2>
+<p>The AI labs use the SANS LiteLLM router at <code>https://router.ai.sanslabs.cloud</code>. You can point the labs at your own OpenAI-compatible model provider instead. The lab instructions assume the SANS router and its models, so your output differs from the instructions and varies with the model you choose.</p>
+<h3 id="step-by-step-instructions_3">Step-by-Step Instructions</h3>
+<ol>
+<li>
+<p>When the <strong>Lab 1.0</strong> setup steps ask for the SANS LiteLLM API key, enter your provider's API key. Lab 1.0 stores the API key in Vault and sets <code>LITELLM_API_KEY</code> in the goose <code>~/.config/goose/secrets.yaml</code> file.</p>
+</li>
+<li>
+<p>In the OpenVSCode terminal, point the <code>sans_lite_llm_api_endpoint</code> and <code>sans_lite_llm_api_key</code> fields in the Vault <code>kv/dm/config</code> secret to your provider. Leave the trailing slash off the endpoint, because the labs append paths such as <code>/models</code> to the endpoint.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>vault<span class="w"> </span>login<span class="w"> </span>-method<span class="o">=</span>userpass<span class="w"> </span><span class="nv">username</span><span class="o">=</span>student<span class="w"> </span><span class="nv">password</span><span class="o">=</span>StartTheLabs
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>vault<span class="w"> </span>kv<span class="w"> </span>patch<span class="w"> </span>kv/dm/config<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="nv">sans_lite_llm_api_endpoint</span><span class="o">=</span><span class="s2">"https://llm.example.com"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span><span class="nv">sans_lite_llm_api_key</span><span class="o">=</span><span class="s2">"your-api-key"</span>
+</span></code></pre></div>
+</li>
+<li>
+<p>goose does not read Vault. Edit the <code>~/.config/goose/config.yaml</code> file and change these fields:</p>
+<ul>
+<li><code>LITELLM_HOST</code>: your provider's endpoint, with a trailing slash.</li>
+<li><code>providers.litellm.model</code>: the model name your provider serves.</li>
+</ul>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">LITELLM_HOST</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://llm.example.com/</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nt">providers</span><span class="p">:</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span><span class="nt">litellm</span><span class="p">:</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">    </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">your-model-name</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span><span class="nt">configured</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span></code></pre></div>
+</li>
+<li>
+<p>Run <code>goose info --check</code> to confirm that goose can reach your provider.</p>
+</li>
+</ol>
+<h2 id="lab-service-access">Lab Service Access</h2>
+<p>The lab instructions refer to the services by their <code>&lt;service&gt;.unique-id.sec540.cloud</code> domain names. On your DevOps server, the services use the same names with <code>unique-id.sec540.cloud</code> replaced by your server's sslip.io domain: the public IP address with its dots replaced by dashes, followed by <code>.sslip.io</code>. For example, with the public IP address <code>3.15.0.118</code>:</p>
+<ul>
+<li>Lab Instructions: <code>https://workbook.3-15-0-118.sslip.io</code> (instead of <code>workbook.unique-id.sec540.cloud</code>)</li>
+<li>GitLab: <code>https://gitlab.3-15-0-118.sslip.io</code> (instead of <code>gitlab.unique-id.sec540.cloud</code>)</li>
+<li>Keycloak: <code>https://login.3-15-0-118.sslip.io</code> (instead of <code>login.unique-id.sec540.cloud</code>)</li>
+<li>DM Web (AWS): <code>https://dm-web-aws.3-15-0-118.sslip.io</code> (instead of <code>dm-web-aws.unique-id.sec540.cloud</code>)</li>
+</ul>
+<p>The DevOps server stores the sslip.io domain in the <code>sans_range_domain_name</code> field of the Vault <code>kv/dm/config</code> secret, so the lab commands that build URLs from <code>sans_range_domain_name</code> work without changes.</p>
+<h2 id="clean-up">Clean Up</h2>
+<ul>
+<li>
+<p>When you are finished with the labs, run the <strong>Lab 5.4: Tear Down</strong> script in the electronic workbook to remove the lab infrastructure from your AWS and Azure accounts.</p>
+</li>
+<li>
+<p>Then use the same Terraform commands you used to create the DevOps server, except change the last command from <code>terraform apply</code> to <code>terraform destroy</code>. <code>terraform destroy</code> removes the DevOps server and its Elastic IP address from your AWS account.</p>
+</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      ©2025 Eric Johnson, Ben Allen, and Frank Kim.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tabs", "navigation.indexes", "content.code.annotate", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
