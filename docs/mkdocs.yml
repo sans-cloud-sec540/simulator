@@ -6,6 +6,12 @@ site_author: "Eric Johnson, Ben Allen, and Frank Kim"
 hooks:
   - hooks.py
 
+plugins:
+  - search
+  - redirects:
+      redirect_maps:
+        m01.md: sec540-m01.md
+
 theme:
   name: "material"
   palette:
